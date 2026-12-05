@@ -240,3 +240,82 @@ article .entry .projects .project > p {
 .projects details[open] summary {
     margin-bottom: 0.75em;
 }
+
+/* Mobile: full-width site chrome, comfortable reading gutters. */
+@media (max-width: 800px) {
+    body {
+        padding: 0;
+    }
+
+    body > .page {
+        margin: 0 auto;
+    }
+
+    body > .page > header hgroup {
+        margin: 0 20px;
+        padding: 24px 0 20px;
+    }
+
+    #site-title {
+        margin-right: 0;
+        padding: 0;
+    }
+
+    #site-description {
+        margin: 4px 0 0;
+    }
+
+    body > .page > header img {
+        display: block;
+        margin-bottom: 0;
+    }
+
+    #access {
+        float: none;
+        margin: 0;
+    }
+
+    #access div.menu-main-container {
+        margin: 0;
+    }
+
+    #access ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0;
+    }
+
+    #access li {
+        float: none;
+    }
+
+    #access a {
+        font-size: 14px;
+        line-height: 1.4;
+        padding: 13px 10px;
+    }
+
+    #access a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -3px;
+    }
+
+    .main {
+        margin: 0 20px;
+        padding-top: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    article.page {
+        margin-top: 0;
+    }
+
+    article.page header h1 {
+        margin-bottom: 0.6em;
+    }
+
+    article.page .entry {
+        padding-top: 0.6em;
+    }
+}
