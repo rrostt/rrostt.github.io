@@ -1,5 +1,9 @@
 ---
 ---
+{% assign cv = site.pages | where: "url", "/cv/" | first %}
+{% if cv and page.url == "/media/" %}
+{% include media-redirect.html %}
+{% else %}
 <!doctype html>
 <html lang="en">
 
@@ -94,7 +98,9 @@
                         secondary content</a></div>
                 <div class="menu-main-container">
                     <ul id="menu-main" class="menu">
-                        {% for page in site.pages %}
+                        {% assign menu = site.pages | sort: "nav_order" %}
+                        {% for page in menu %}
+                        {% if cv and page.url == "/media/" %}{% continue %}{% endif %}
                         <li class="menu-item menu-item-type-post_type menu-item-object-page">
                             <a href="{{ page.url}}">{{ page.title }}</a>
                         </li>
@@ -111,3 +117,4 @@
 </body>
 
 </html>
+{% endif %}

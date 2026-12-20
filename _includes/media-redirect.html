@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Press &amp; Media | {{ site.title | escape }}</title>
+    <link rel="canonical" href="{{ cv.url | absolute_url }}">
+    <script>
+        const sections = {
+            "#opinion-articles": "opinion-articles-and-public-writing",
+            "#interviews": "interviews-and-expert-commentary",
+            "#research-coverage": "research-coverage-and-institutional-media",
+            "#podcast": "podcast"
+        };
+        location.replace({{ cv.url | relative_url | jsonify }} + "#" + (sections[location.hash] || "press-and-media"));
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url={{ cv.url | relative_url }}#press-and-media"></noscript>
+</head>
+<body>
+    <a href="{{ cv.url | relative_url }}#press-and-media">Press and media in the CV</a>
+</body>
+</html>

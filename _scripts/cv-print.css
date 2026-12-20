@@ -1,0 +1,45 @@
+@page {
+    size: A4;
+    margin: 18mm 19mm 20mm;
+    @bottom-left {
+        content: "Mattias Rost  ·  Curriculum vitae";
+        font: 9pt Helvetica, Arial, sans-serif;
+        color: #53636b;
+    }
+    @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 9pt Helvetica, Arial, sans-serif;
+        color: #53636b;
+    }
+}
+
+body, .cv { margin: 0; padding: 0; }
+.cv * { font-size: 10.5pt; line-height: 1.36; font-weight: normal; }
+.cv strong, .cv h1, .cv h2, .cv h3 { font-weight: bold; }
+.cv h1::before { content: "Mattias Rost"; display: block; font-size: 23pt; color: #222; }
+.cv h1 { font-size: 14pt; color: #205775; }
+.cv time, .cv-date { font-size: 9pt; }
+.cv nav a[download] { display: none; }
+.cv section { padding: 12pt 0 5pt; }
+.cv section:first-of-type { margin-top: 10pt; }
+.cv h2 { font-size: 15pt; margin-bottom: 8pt; }
+.cv h3 { font-size: 11pt; margin-bottom: 5pt; }
+.cv ul + h3 { margin-top: 10pt; }
+.cv li + li, .cv-row + .cv-row { margin-top: 6pt; }
+.cv-row { display: grid; grid-template-columns: 26% 1fr; }
+.cv a { text-decoration: none; }
+.cv nav a::after { content: "  ·  rost.me/publications/"; }
+
+#academic-service li + li { margin-top: 3pt; }
+#academic-service ul + h3 { margin-top: 7pt; }
+#press-and-media { break-before: page; }
+#academic-service * { line-height: 1.26; }
+.cv p { break-inside: avoid; }
+
+#publications { break-before: page; }
+#publications ul { margin-left: 0; list-style: none; }
+#publications li { padding-left: 12pt; text-indent: -12pt; }
+#publications li p { margin: 0; }
+#publications li * { font-size: 10pt; line-height: 1.3; }
+#publications li em { font-style: italic; }
+#publications li + li { margin-top: 4pt; }
