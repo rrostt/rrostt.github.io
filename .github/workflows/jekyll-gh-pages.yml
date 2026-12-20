@@ -1,8 +1,9 @@
-name: Validate CV and Jekyll build
+name: Build CV and deploy Jekyll to Pages
 
 on:
   push:
-    branches: [codex/cv-preview]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -55,3 +56,22 @@ jobs:
         run: |
           bundle exec jekyll build
           ruby _scripts/verify-cv.rb
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
